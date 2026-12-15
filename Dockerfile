@@ -1,7 +1,7 @@
 # Pull base image
-FROM nvidia/cuda:13.2.1-devel-rockylinux9
+FROM nvidia/cuda:13.5.1-devel-rockylinux9
 
-LABEL org.opencontainers.image.source https://github.com/castisdev/docker-rockylinux9
+LABEL org.opencontainers.image.source=https://github.com/castisdev/docker-rockylinux9
 
 # set timezone
 RUN ln -snf /usr/share/zoneinfo/Asia/Seoul /etc/localtime
@@ -55,18 +55,15 @@ ADD install_gcctoolset16.sh /script/
 RUN /script/install_gcctoolset16.sh
 ENV BUILD_TOOLSET_ENABLE=/opt/rh/gcc-toolset-16/enable
 
-ADD install_cmake443.sh /script/
-RUN /script/install_cmake443.sh
+ADD install_cmake451.sh /script/
+RUN /script/install_cmake451.sh
 
 ADD install_libbacktrace.sh /script/
 RUN /script/install_libbacktrace.sh
 
-ADD install_boost192.sh /script/
-RUN /script/install_boost192.sh
-ENV Boost_DIR /usr/local/boost_1_92_0
-
-ADD install_cryptopp890.sh /script/
-RUN /script/install_cryptopp890.sh
+ADD install_boost193.sh /script/
+RUN /script/install_boost193.sh
+ENV Boost_DIR=/usr/local/boost_1_93_0
 
 ADD install_googletest1180.sh /script/
 RUN /script/install_googletest1180.sh
@@ -77,8 +74,8 @@ RUN /script/install_python.sh
 ADD install_cpptools.sh /script/
 RUN /script/install_cpptools.sh
 
-ADD install_cppcheck2210.sh /script/
-RUN /script/install_cppcheck2210.sh
+ADD install_cppcheck2220.sh /script/
+RUN /script/install_cppcheck2220.sh
 
 ADD install_zsh.sh /script/
 RUN /script/install_zsh.sh
@@ -89,21 +86,15 @@ RUN /script/install_ninja1132.sh
 ADD install_srt157.sh /script/
 RUN /script/install_srt157.sh
 
-ADD install_ffmpeg901.sh /script/
-RUN /script/install_ffmpeg901.sh
+ADD install_ffmpeg91.sh /script/
+RUN /script/install_ffmpeg91.sh
 
-ADD install_golang1271.sh /script/
-RUN /script/install_golang1271.sh
+ADD install_golang1275.sh /script/
+RUN /script/install_golang1275.sh
 
 # Set environment variables
-ENV HOME /root
+ENV HOME=/root
 ENV PATH="${PATH}:${HOME}/go/bin:/usr/local/go/bin"
-
-ADD install_wrk420.sh /script/
-RUN /script/install_wrk420.sh
-
-# ctail
-RUN wget -O - https://raw.githubusercontent.com/castisdev/ctail/master/install.sh --no-check-certificate | bash
 
 # Add root files
 ADD ./.bashrc /root/.bashrc

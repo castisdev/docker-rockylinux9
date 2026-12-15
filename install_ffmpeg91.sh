@@ -1,15 +1,16 @@
 #!/bin/bash -e
 set -x #echo on
+source ${BUILD_TOOLSET_ENABLE}
 dnf -y install libxml2-devel SDL2-devel alsa-lib-devel libXv-devel libX11-devel libXext-devel autoconf automake libtool yasm nasm bzip2 fontconfig-devel freetype-devel fribidi-devel harfbuzz-devel harfbuzz-devel openssl-devel cppzmq-devel meson clang
 dnf -y clean all
 
 cd ~
-wget -nv --no-check-certificate --content-disposition https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
-tar xf openh264-2.6.0.tar.gz
-cd openh264-2.6.0
+wget -nv --no-check-certificate --content-disposition https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz
+tar xf openh264-2.7.0.tar.gz
+cd openh264-2.7.0
 make install -j$(nproc)
 cd ~
-rm -rf openh264-2.6.0*
+rm -rf openh264-2.7.0*
 
 cd ~
 git clone --branch stable --depth 1 https://code.videolan.org/videolan/x264.git
@@ -20,13 +21,13 @@ cd ~
 rm -rf x264*
 
 cd ~
-wget -nv --no-check-certificate --content-disposition https://github.com/xiph/opus/releases/download/v1.5.2/opus-1.5.2.tar.gz
-tar xf opus-1.5.2.tar.gz
-cd opus-1.5.2
+wget -nv --no-check-certificate --content-disposition https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+tar xf opus-1.6.1.tar.gz
+cd opus-1.6.1
 ./configure --enable-shared
 make install -j$(nproc)
 cd ~
-rm -rf opus-1.5.2*
+rm -rf opus-1.6.1*
 
 cd ~
 wget -nv --no-check-certificate --content-disposition https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.2.tar.gz
@@ -48,20 +49,20 @@ cd ~
 rm -rf libvpx-1.17.0*
 
 cd ~
-wget -nv --no-check-certificate --content-disposition https://github.com/videolan/dav1d/archive/refs/tags/1.5.4.tar.gz
-tar xf dav1d-1.5.4.tar.gz
-cd dav1d-1.5.4
+wget -nv --no-check-certificate --content-disposition https://github.com/videolan/dav1d/archive/refs/tags/1.5.5.tar.gz
+tar xf dav1d-1.5.5.tar.gz
+cd dav1d-1.5.5
 meson setup build --buildtype release --default-library shared
 ninja -C build install
 cd ~
-rm -rf dav1d-1.5.4*
+rm -rf dav1d-1.5.5*
 
 cd ~
-wget -nv --no-check-certificate --content-disposition https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.2.0/SVT-AV1-v4.2.0.tar.gz
-tar xf SVT-AV1-v4.2.0.tar.gz
-cmake -S SVT-AV1-v4.2.0 -B SVT-AV1-v4.2.0/Build -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build SVT-AV1-v4.2.0/Build --target install -j$(nproc)
-rm -rf SVT-AV1-v4.2.0*
+wget -nv --no-check-certificate --content-disposition https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.gz
+tar xf SVT-AV1-v4.3.0.tar.gz
+cmake -S SVT-AV1-v4.3.0 -B SVT-AV1-v4.3.0/Build -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build SVT-AV1-v4.3.0/Build --target install -j$(nproc)
+rm -rf SVT-AV1-v4.3.0*
 
 cd ~
 git clone https://git.videolan.org/git/ffmpeg/nv-codec-headers.git
@@ -71,9 +72,9 @@ cd ~
 rm -rf nv-codec-headers*
 
 cd ~
-wget -nv --no-check-certificate https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.bz2
-tar xf ffmpeg-9.0.1.tar.bz2
-cd ffmpeg-9.0.1
+wget -nv --no-check-certificate https://ffmpeg.org/releases/ffmpeg-9.1.tar.bz2
+tar xf ffmpeg-9.1.tar.bz2
+cd ffmpeg-9.1
 
 PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH" ./configure --enable-gpl --enable-shared --enable-libxml2 --enable-openssl --enable-version3 --enable-libopenh264 --enable-libopus --enable-libx264 --enable-libx265 --enable-libvpx --enable-libdav1d --enable-libsvtav1 --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libsrt --enable-libzmq
 make install -j$(nproc)
@@ -88,4 +89,4 @@ make install -j$(nproc)
 ldconfig
 
 cd ~
-rm -rf ffmpeg-9.0.1*
+rm -rf ffmpeg-9.1*
